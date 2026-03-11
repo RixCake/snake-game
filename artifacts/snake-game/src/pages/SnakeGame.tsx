@@ -272,10 +272,6 @@ export default function SnakeGame() {
       clearTimeout(gameLoopRef.current);
       gameLoopRef.current = null;
     }
-    if (animFrameRef.current) {
-      cancelAnimationFrame(animFrameRef.current);
-      animFrameRef.current = null;
-    }
   }, []);
 
   const step = useCallback(() => {
@@ -413,11 +409,15 @@ export default function SnakeGame() {
     return () => window.removeEventListener("keydown", handleKey);
   }, [startGame, togglePause]);
 
-  // Start render loop
+  // Start render loop - only cancel RAF on unmount, not on game over
   useEffect(() => {
     animFrameRef.current = requestAnimationFrame(drawGame);
     return () => {
       stopLoop();
+      if (animFrameRef.current) {
+        cancelAnimationFrame(animFrameRef.current);
+        animFrameRef.current = null;
+      }
     };
   }, [drawGame, stopLoop]);
 
