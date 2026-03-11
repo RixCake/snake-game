@@ -48,6 +48,12 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+## GitHub
+
+The project has been pushed to: https://github.com/RixCake/snake-game
+
+Note: The Replit GitHub integration was not connected (user dismissed OAuth). Future pushes should use `git push https://RixCake:<GITHUB_TOKEN>@github.com/RixCake/snake-game.git HEAD:main` with a valid Personal Access Token.
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)
