@@ -258,7 +258,7 @@ export default function SnakeGame() {
       ctx.shadowColor = p.color;
       ctx.shadowBlur = 6;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, 3 * p.life, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, Math.max(0, 3 * p.life), 0, Math.PI * 2);
       ctx.fill();
       ctx.shadowBlur = 0;
       ctx.globalAlpha = 1;
